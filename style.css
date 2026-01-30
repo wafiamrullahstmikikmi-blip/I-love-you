@@ -1,0 +1,131 @@
+/* Basic Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    overflow: hidden;
+    /* Prevent scrollbars */
+    font-family: 'Outfit', sans-serif;
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Canvas Styling */
+#treeCanvas {
+    position: absolute;
+    top: 0;
+    left: 20%;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Text Container Styling */
+.message-container {
+    position: absolute;
+    left: 10%;
+    /* Positioning on the left side */
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    /* Above canvas */
+    max-width: 400px;
+    pointer-events: none;
+    /* Let clicks pass through to canvas if needed */
+}
+
+/* Typography & Animations */
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #ffb7c5;
+    /* Soft pink */
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 2s ease, transform 2s ease;
+    text-shadow: 0 0 10px rgba(255, 183, 197, 0.5);
+}
+
+.message-line {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+    color: #eee;
+}
+
+.highlight-line {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    margin-top: 30px;
+    color: #ff6b6b;
+    /* Reddish pink */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 2s ease, transform 2s ease;
+    text-shadow: 0 0 15px rgba(255, 107, 107, 0.6);
+}
+
+/* Responsive Styling for Mobile */
+@media (max-width: 768px) {
+    .message-container {
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        width: 90%;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .message-line {
+        font-size: 1rem;
+    }
+
+    .highlight-line {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 412px) {
+    #treeCanvas {
+        left: 50%;
+        width: 100%;
+        height: 100%;
+        top: 60%;
+        z-index: 1;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+    }
+
+    .message-container {
+        top: 20%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        width: 90%;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .message-line {
+        font-size: 0.8rem;
+    }
+
+    .highlight-line {
+        font-size: 1.2rem;
+    }
+}
